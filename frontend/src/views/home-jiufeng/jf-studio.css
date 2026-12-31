@@ -1,0 +1,1282 @@
+/* Jiufeng Studio ----------------------------------------------------------
+   Post-login visual system derived from the login/register experience:
+   editorial serif headings, neutral surfaces and jade accents.
+   This layer is deliberately scoped to .jf-studio. */
+
+.jf-studio {
+  --jf-bg: #f5f7f6;
+  --jf-panel: #ffffff;
+  --jf-panel-muted: #f0f4f2;
+  --jf-border: #dfe7e3;
+  --jf-border-strong: #c4d2cc;
+  --jf-text: #192522;
+  --jf-text-muted: #50615b;
+  --jf-text-soft: #61716b;
+  --jf-primary: #176b5b;
+  --jf-primary-strong: #11594d;
+  --jf-primary-soft: #e5f3ed;
+  --jf-control-active: var(--jf-primary-soft);
+  --jf-control-active-border: #b4d8cb;
+  --jf-control-active-text: var(--jf-primary-strong);
+  --jf-studio-sand: #896022;
+  --jf-studio-shadow: 0 1px 2px rgba(25, 37, 34, .035), 0 4px 14px rgba(25, 37, 34, .035);
+  --jf-studio-shadow-hover: 0 2px 4px rgba(25, 37, 34, .04), 0 7px 20px rgba(25, 37, 34, .065);
+  --jf-table-surface: var(--jf-panel);
+  --jf-table-row: var(--jf-panel);
+  --jf-table-row-alt: #f8faf9;
+  --jf-table-head: var(--jf-panel-muted);
+  --jf-table-border: #e8eeeb;
+  --jf-table-hover: #edf6f2;
+  --jf-table-sticky-hover: #edf6f2;
+  --jf-table-sticky-selected: #e5f3ed;
+  --jf-scrollbar-track: var(--jf-bg);
+  --jf-scrollbar-thumb: var(--jf-border-strong);
+  --jf-scrollbar-thumb-hover: var(--jf-text-soft);
+  background: var(--jf-bg);
+  color: var(--jf-text);
+  font-family: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.dark .jf-studio {
+  --jf-bg: #000000;
+  --jf-panel: #101010;
+  --jf-panel-muted: #191919;
+  --jf-border: #292929;
+  --jf-border-strong: #484848;
+  --jf-text: #f5f5f5;
+  --jf-text-muted: #bdbdbd;
+  --jf-text-soft: #939393;
+  --jf-primary: #82d3b9;
+  --jf-primary-strong: #a1e5cf;
+  --jf-primary-soft: #142b25;
+  --jf-control-active: var(--jf-primary-soft);
+  --jf-control-active-border: #365f54;
+  --jf-control-active-text: var(--jf-primary-strong);
+  --jf-studio-sand: #d5b97e;
+  --jf-studio-shadow: 0 1px 2px rgba(0, 0, 0, .22), 0 18px 42px rgba(0, 0, 0, .15);
+  --jf-studio-shadow-hover: 0 2px 3px rgba(0, 0, 0, .25), 0 22px 48px rgba(0, 0, 0, .24);
+  --jf-table-surface: var(--jf-panel);
+  --jf-table-row: var(--jf-panel);
+  --jf-table-row-alt: #141414;
+  --jf-table-head: #1c1c1c;
+  --jf-table-border: var(--jf-border);
+  --jf-table-hover: #222222;
+  --jf-table-sticky-hover: #222222;
+  --jf-table-sticky-selected: #142b25;
+  --jf-scrollbar-track: var(--jf-panel);
+  --jf-scrollbar-thumb: var(--jf-border-strong);
+  --jf-scrollbar-thumb-hover: var(--jf-text-soft);
+  background: var(--jf-bg);
+}
+
+/* Application chrome */
+.jf-studio .jf-cloud-chrome {
+  border-color: rgba(67, 75, 68, .12);
+}
+
+.jf-studio .jf-cloud-chrome::before {
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+.dark .jf-studio .jf-cloud-chrome::before {
+  background: rgba(0, 0, 0, .9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+.jf-studio .jf-cloud-header {
+  border-bottom-color: rgba(67, 75, 68, .1);
+}
+
+:where(html:not(.dark)) .jf-studio :is(.jf-cloud-chrome, .jf-cloud-header, .jf-workspace-heading) {
+  border-bottom-color: var(--jf-border);
+}
+
+.jf-studio .jf-cloud-brand__logo,
+.jf-studio .jf-workspace-drawer__logo {
+  border: 1px solid var(--jf-border);
+  border-radius: 11px;
+  background: var(--jf-panel);
+  box-shadow: var(--jf-studio-shadow);
+}
+
+.dark .jf-studio .jf-cloud-brand__logo,
+.dark .jf-studio .jf-workspace-drawer__logo {
+  border-color: var(--jf-border-strong);
+  background: var(--jf-panel-muted);
+  box-shadow: none;
+}
+
+.jf-studio .jf-cloud-brand__text {
+  color: var(--jf-text);
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+
+.jf-studio .jf-cloud-shortcut,
+.jf-studio .jf-cloud-icon-link,
+.jf-studio .jf-cloud-user-button,
+.jf-studio .jf-cloud-balance {
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+.jf-studio .jf-cloud-shortcut {
+  border-color: var(--jf-border);
+  background: var(--jf-panel);
+  padding-inline: 13px;
+}
+
+.jf-studio .jf-cloud-shortcut:hover,
+.jf-studio .jf-cloud-icon-link:hover,
+.jf-studio .jf-cloud-user-button:hover {
+  border-color: var(--jf-control-active-border);
+  background: var(--jf-panel);
+  color: var(--jf-primary-strong);
+}
+
+.jf-studio .jf-cloud-balance {
+  border-color: var(--jf-control-active-border);
+  background: var(--jf-primary-soft);
+  color: var(--jf-primary-strong);
+}
+
+.jf-studio .jf-cloud-user-button__avatar {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--jf-primary-soft);
+}
+
+.jf-studio .jf-cloud-header .dropdown .text-primary-600 {
+  color: var(--jf-primary-strong);
+}
+
+.dark .jf-studio :is(.jf-cloud-shortcut:hover, .jf-cloud-icon-link:hover, .jf-cloud-user-button:hover) {
+  border-color: var(--jf-border-strong);
+}
+
+.jf-studio .jf-cloud-region-notice {
+  border-color: rgba(173, 132, 58, .24);
+  border-radius: 999px;
+  background: rgba(252, 246, 232, .86);
+  color: var(--jf-studio-sand);
+}
+
+.dark .jf-studio .jf-cloud-region-notice {
+  border-color: rgba(213, 185, 126, .18);
+  background: rgba(112, 83, 31, .17);
+  color: var(--jf-studio-sand);
+}
+
+.jf-studio .jf-workspace-nav__inner {
+  padding-block: 9px;
+}
+
+.jf-studio .jf-workspace-chip {
+  min-height: 36px;
+  border-radius: 999px;
+  padding-inline: 13px;
+  font-weight: 650;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jf-studio .jf-workspace-chip:hover {
+    border-color: transparent;
+    background: var(--jf-panel-muted);
+  }
+
+  .dark .jf-studio .jf-workspace-chip:hover {
+    border-color: transparent;
+    background: #171717;
+  }
+}
+
+/* Match hover specificity so the current section stays visible on touch devices. */
+.jf-studio .jf-workspace-chip.jf-workspace-chip--active,
+.dark .jf-studio .jf-workspace-chip.jf-workspace-chip--active {
+  position: relative;
+  border-color: transparent;
+  background: transparent;
+  color: var(--jf-control-active-text);
+  box-shadow: none;
+  transition: none;
+}
+
+.jf-studio .jf-workspace-chip--active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 13px;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  pointer-events: none;
+}
+
+.jf-studio .jf-workspace-popover {
+  border-radius: 16px;
+  padding: 7px;
+  box-shadow: 0 20px 55px rgba(30, 38, 32, .14);
+}
+
+.jf-studio .jf-workspace-popover__link {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.jf-studio.jf-cloud-shell :is(
+  .jf-workspace-popover__link--active,
+  .jf-workspace-drawer__group-head--active,
+  .jf-workspace-drawer__link--active,
+  .jf-workspace-drawer__child--active
+) {
+  border-color: transparent;
+  background: var(--jf-control-active);
+  color: var(--jf-control-active-text);
+  box-shadow: inset 2px 0 currentColor;
+}
+
+/* Editorial page heading */
+.jf-studio .jf-cloud-main {
+  padding: 30px clamp(18px, 2.4vw, 42px) 48px;
+}
+
+.jf-workspace-heading {
+  display: flex;
+  width: min(100%, 1760px);
+  min-height: 102px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 0 auto 24px;
+  padding: 0 2px 22px;
+  border-bottom: 1px solid rgba(67, 75, 68, .12);
+}
+
+.jf-workspace-heading__copy {
+  min-width: 0;
+}
+
+.jf-workspace-heading__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--jf-primary);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.jf-workspace-heading__title {
+  margin: 0;
+  color: var(--jf-text);
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: clamp(27px, 2.2vw, 40px);
+  font-weight: 900;
+  letter-spacing: -.035em;
+  line-height: 1.14;
+}
+
+:lang(zh) .jf-workspace-heading__title {
+  letter-spacing: -.01em;
+}
+
+.jf-workspace-heading__description {
+  max-width: 720px;
+  margin: 9px 0 0;
+  color: var(--jf-text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.jf-workspace-heading__signature {
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: end;
+  gap: 3px;
+  padding-bottom: 2px;
+}
+
+.jf-workspace-heading__signature span {
+  color: var(--jf-text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.jf-workspace-heading__signature small {
+  color: var(--jf-text-soft);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 11px;
+  letter-spacing: .05em;
+}
+
+/* Surfaces and hierarchy */
+.jf-studio .jf-cloud-page-frame {
+  width: min(100%, 1760px);
+}
+
+.jf-studio .jf-cloud-page-frame > :where(.space-y-4, .space-y-5, .space-y-6, .space-y-8) {
+  gap: 22px !important;
+}
+
+.jf-studio.jf-cloud-shell :where(.card, .glass-card, .card-glass, .stat-card, .table-scroll-container, .modal-content, .dialog-container, .dropdown) {
+  border: 1px solid var(--jf-border) !important;
+  border-radius: 18px !important;
+  background: var(--jf-panel) !important;
+  box-shadow: var(--jf-studio-shadow) !important;
+}
+
+.dark .jf-studio.jf-cloud-shell :where(.card, .glass-card, .card-glass, .stat-card, .table-scroll-container, .modal-content, .dialog-container, .dropdown) {
+  box-shadow: var(--jf-studio-shadow) !important;
+}
+
+.jf-studio.jf-cloud-shell :where(.card, .glass-card, .card-glass, .stat-card) {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) {
+  .jf-studio.jf-cloud-shell :where(.card, .glass-card, .card-glass, .stat-card):hover {
+    border-color: var(--jf-border-strong) !important;
+    box-shadow: var(--jf-studio-shadow-hover) !important;
+  }
+}
+
+.jf-studio .stat-card,
+.jf-studio .grid > .card.p-4:has(> .flex.items-center.gap-3) {
+  position: relative;
+  min-height: 112px;
+  overflow: hidden;
+  padding: 20px !important;
+  background: var(--jf-panel) !important;
+}
+
+.dark .jf-studio .stat-card {
+  background: var(--jf-panel) !important;
+}
+
+.jf-studio .stat-icon,
+.jf-studio .grid > .card.p-4 > .flex > :first-child[class*="rounded"] {
+  display: inline-flex;
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--jf-primary) 12%, transparent);
+  border-radius: 13px !important;
+  background: var(--jf-primary-soft) !important;
+  color: var(--jf-primary) !important;
+}
+
+.jf-studio .stat-value,
+.jf-studio .grid > .card.p-4 .text-xl.font-bold,
+.jf-studio .grid > .card.p-4 .text-2xl.font-bold,
+.jf-studio .grid > .card.p-4 .text-3xl.font-bold {
+  color: var(--jf-text) !important;
+  font-family: Georgia, "Times New Roman", "Noto Serif SC", serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700 !important;
+  letter-spacing: -.025em;
+}
+
+.jf-studio .card > h2,
+.jf-studio .card > h3,
+.jf-studio .card > .card-header h2,
+.jf-studio .card > .card-header h3,
+.jf-studio .page-header h2,
+.jf-studio .page-header h3,
+.jf-studio .page-title {
+  color: var(--jf-text) !important;
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-weight: 850 !important;
+  letter-spacing: -.015em;
+}
+
+.jf-studio.jf-cloud-shell :where(.card-header, .card-footer, .page-header) {
+  border-color: var(--jf-border) !important;
+}
+
+/* Controls */
+.jf-studio.jf-cloud-shell :where(.btn, .btn-primary, .btn-secondary, .btn-ghost, .btn-danger, .btn-success, .btn-warning) {
+  min-height: 38px;
+  border-radius: 999px !important;
+  padding-inline: 16px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.jf-studio .btn-primary,
+.jf-studio .date-picker-apply {
+  border-color: var(--jf-primary) !important;
+  background: var(--jf-primary) !important;
+  color: var(--jf-panel) !important;
+}
+
+.jf-studio .btn-primary:hover:not(:disabled),
+.jf-studio .date-picker-apply:hover:not(:disabled) {
+  border-color: var(--jf-primary-strong) !important;
+  background: var(--jf-primary-strong) !important;
+}
+
+.jf-studio .btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.jf-studio.jf-cloud-shell :where(.btn-secondary, .btn-ghost) {
+  border-color: var(--jf-border) !important;
+  background: var(--jf-panel) !important;
+  color: var(--jf-text) !important;
+}
+
+.jf-studio.jf-cloud-shell :where(.btn-secondary, .btn-ghost):hover:not(:disabled) {
+  border-color: var(--jf-border-strong) !important;
+  background: var(--jf-panel-muted) !important;
+}
+
+.jf-studio .btn-icon {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 !important;
+}
+
+.jf-studio .btn-sm {
+  min-height: 34px;
+  padding-inline: 12px !important;
+  font-size: 12px !important;
+}
+
+.jf-studio .btn-sm.btn-icon {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+}
+
+.jf-studio.jf-saas-shell .input,
+.jf-studio.jf-saas-shell input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='button']):not([type='submit']):not([type='file']):not([type='color']),
+.jf-studio.jf-saas-shell select,
+.jf-studio.jf-saas-shell textarea,
+.jf-studio.jf-saas-shell .select-trigger,
+.jf-studio.jf-saas-shell .date-picker-trigger {
+  min-height: 40px;
+  border-color: var(--jf-border-strong) !important;
+  border-radius: 11px !important;
+  background: var(--jf-panel) !important;
+  color: var(--jf-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72) !important;
+}
+
+.jf-studio.jf-saas-shell textarea {
+  min-height: 88px;
+}
+
+.dark .jf-studio.jf-saas-shell .input,
+.dark .jf-studio.jf-saas-shell input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='button']):not([type='submit']):not([type='file']):not([type='color']),
+.dark .jf-studio.jf-saas-shell select,
+.dark .jf-studio.jf-saas-shell textarea,
+.dark .jf-studio.jf-saas-shell .select-trigger,
+.dark .jf-studio.jf-saas-shell .date-picker-trigger {
+  background: var(--jf-panel-muted) !important;
+  border-color: var(--jf-border) !important;
+  color: var(--jf-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+.jf-studio .date-picker-dropdown {
+  background: var(--jf-panel) !important;
+  border-color: var(--jf-border) !important;
+}
+
+.jf-studio .date-picker-preset:hover,
+.jf-studio .date-picker-preset-active {
+  background: var(--jf-primary-soft) !important;
+  color: var(--jf-primary-strong) !important;
+}
+
+.jf-studio.jf-saas-shell .input:focus,
+.jf-studio.jf-saas-shell input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='button']):not([type='submit']):not([type='file']):not([type='color']):focus,
+.jf-studio.jf-saas-shell select:focus,
+.jf-studio.jf-saas-shell textarea:focus,
+.jf-studio.jf-saas-shell .select-trigger:focus {
+  border-color: color-mix(in srgb, var(--jf-primary) 55%, transparent) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--jf-primary) 9%, transparent) !important;
+}
+
+.jf-studio.jf-saas-shell .date-picker-trigger.date-picker-trigger-open {
+  border-color: var(--jf-primary) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--jf-primary) 9%, transparent) !important;
+}
+
+.jf-studio .tabs {
+  border: 1px solid var(--jf-border);
+  border-radius: 999px !important;
+  background: var(--jf-panel-muted) !important;
+  padding: 4px !important;
+}
+
+.jf-studio .tab {
+  border-radius: 999px !important;
+  font-weight: 650;
+}
+
+.jf-studio .tab-active {
+  border-color: var(--jf-control-active-border) !important;
+  background: var(--jf-control-active) !important;
+  color: var(--jf-control-active-text) !important;
+  box-shadow: 0 4px 14px rgba(30, 38, 32, .08);
+}
+
+.jf-studio .tab-active :where(svg, span) {
+  color: inherit !important;
+}
+
+.jf-studio .badge {
+  border-radius: 999px !important;
+  font-weight: 750;
+}
+
+/* Tables */
+.jf-studio .table-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 18px !important;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jf-scrollbar-thumb) var(--jf-scrollbar-track);
+  -webkit-overflow-scrolling: touch;
+}
+
+.jf-studio .table-container::-webkit-scrollbar {
+  height: 6px;
+  background-color: var(--jf-scrollbar-track);
+}
+
+.jf-studio .table-container::-webkit-scrollbar-track {
+  background-color: var(--jf-scrollbar-track);
+}
+
+.jf-studio .table-container::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: var(--jf-scrollbar-thumb);
+}
+
+.jf-studio .table-container::-webkit-scrollbar-thumb:hover {
+  background-color: var(--jf-scrollbar-thumb-hover);
+}
+
+.jf-studio .table-container::-webkit-scrollbar-corner {
+  background-color: var(--jf-scrollbar-track);
+}
+
+.jf-studio :where(button, a[href], [role='button']):focus-visible {
+  outline: 2px solid var(--jf-primary);
+  outline-offset: 2px;
+}
+
+.jf-studio.jf-cloud-shell table thead,
+.jf-studio.jf-cloud-shell table thead tr,
+.jf-studio.jf-cloud-shell table thead th,
+.jf-studio.jf-cloud-shell .table-scroll-container thead,
+.jf-studio.jf-cloud-shell .table-wrapper .table-header,
+.jf-studio.jf-cloud-shell .table-wrapper .sticky-header-cell {
+  background: var(--jf-table-head) !important;
+}
+
+.dark .jf-studio.jf-cloud-shell table thead,
+.dark .jf-studio.jf-cloud-shell table thead tr,
+.dark .jf-studio.jf-cloud-shell table thead th,
+.dark .jf-studio.jf-cloud-shell .table-scroll-container thead,
+.dark .jf-studio.jf-cloud-shell .table-wrapper .table-header,
+.dark .jf-studio.jf-cloud-shell .table-wrapper .sticky-header-cell {
+  background: var(--jf-table-head) !important;
+}
+
+/*
+ * Shared tables carry Tailwind utility classes. Keep their surfaces in
+ * sync with the current Jiufeng theme, including sticky columns.
+ */
+.jf-studio.jf-cloud-shell :where(.table-scroll-container, .table-container) {
+  background: var(--jf-table-surface) !important;
+  border-color: var(--jf-border) !important;
+}
+
+.jf-studio.jf-cloud-shell :where(.table-scroll-container, .table-container) .table-wrapper,
+.jf-studio.jf-cloud-shell .table-wrapper {
+  background: var(--jf-table-surface) !important;
+}
+
+.jf-studio.jf-cloud-shell table {
+  background: transparent !important;
+}
+
+.jf-studio.jf-cloud-shell table tbody,
+.jf-studio.jf-cloud-shell .table-wrapper .table-body {
+  background: var(--jf-table-surface) !important;
+}
+
+.jf-studio.jf-cloud-shell table tbody tr:not(:is(
+  [class*='bg-primary'],
+  [class*='bg-red'],
+  [class*='bg-rose'],
+  [class*='bg-amber'],
+  [class*='bg-yellow'],
+  [class*='bg-emerald'],
+  [class*='bg-green']
+)) {
+  background: var(--jf-table-row) !important;
+}
+
+.jf-studio.jf-cloud-shell table tbody tr:nth-child(even):not(:is(
+  [class*='bg-primary'],
+  [class*='bg-red'],
+  [class*='bg-rose'],
+  [class*='bg-amber'],
+  [class*='bg-yellow'],
+  [class*='bg-emerald'],
+  [class*='bg-green']
+)) {
+  background: var(--jf-table-row-alt) !important;
+}
+
+.jf-studio.jf-cloud-shell table tbody tr:not(:is(
+  [class*='bg-primary'],
+  [class*='bg-red'],
+  [class*='bg-rose'],
+  [class*='bg-amber'],
+  [class*='bg-yellow'],
+  [class*='bg-emerald'],
+  [class*='bg-green']
+)):hover,
+.jf-studio.jf-cloud-shell .table tbody tr:not(:is(
+  [class*='bg-primary'],
+  [class*='bg-red'],
+  [class*='bg-rose'],
+  [class*='bg-amber'],
+  [class*='bg-yellow'],
+  [class*='bg-emerald'],
+  [class*='bg-green']
+)):hover {
+  background: var(--jf-table-hover) !important;
+}
+
+.jf-studio.jf-cloud-shell .table-wrapper tbody .sticky-col {
+  background: var(--jf-table-row) !important;
+}
+
+.jf-studio.jf-cloud-shell .table-wrapper tbody tr:nth-child(even):not([class*='bg-primary']) .sticky-col {
+  background: var(--jf-table-row-alt) !important;
+}
+
+.jf-studio.jf-cloud-shell .table-wrapper tbody tr:not(:is(
+  [class*='bg-primary'],
+  [class*='bg-red'],
+  [class*='bg-rose'],
+  [class*='bg-amber'],
+  [class*='bg-yellow'],
+  [class*='bg-emerald'],
+  [class*='bg-green']
+)):hover .sticky-col {
+  background: var(--jf-table-sticky-hover) !important;
+}
+
+.jf-studio.jf-cloud-shell .table-wrapper tbody tr[class*='bg-primary'] .sticky-col {
+  background: var(--jf-table-sticky-selected) !important;
+}
+
+.jf-studio.jf-cloud-shell table th,
+.jf-studio.jf-cloud-shell .table th,
+.jf-studio.jf-cloud-shell .table-scroll-container th {
+  height: 46px !important;
+  border-bottom-color: var(--jf-border) !important;
+  color: var(--jf-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .035em;
+}
+
+.jf-studio.jf-cloud-shell table td,
+.jf-studio.jf-cloud-shell .table td,
+.jf-studio.jf-cloud-shell .table-scroll-container td {
+  height: 52px !important;
+  border-bottom-color: var(--jf-table-border) !important;
+}
+
+.jf-studio.jf-cloud-shell table tbody tr,
+.jf-studio.jf-cloud-shell .table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+/* DataTable's mobile representation is a stack of cards rather than a
+   native table. Keep those cards on the same surface as desktop tables. */
+.jf-studio.jf-cloud-shell .jf-data-table-mobile > :where(.rounded-lg):not([class*='bg-primary']),
+.jf-studio.jf-cloud-shell .jf-cloud-page-frame .space-y-3 > .rounded-lg.border[class*='bg-white']:not([class*='bg-primary']) {
+  border-color: var(--jf-table-border) !important;
+  background: var(--jf-table-row) !important;
+  box-shadow: 0 1px 2px rgba(31, 36, 31, .025) !important;
+}
+
+.dark .jf-studio.jf-cloud-shell .jf-data-table-mobile > :where(.rounded-lg):not([class*='bg-primary']),
+.dark .jf-studio.jf-cloud-shell .jf-cloud-page-frame .space-y-3 > .rounded-lg.border[class*='bg-white']:not([class*='bg-primary']) {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .18) !important;
+}
+
+.jf-studio.jf-cloud-shell .jf-data-table-mobile > [class*='bg-primary'],
+.jf-studio.jf-cloud-shell .jf-cloud-page-frame .space-y-3 > .rounded-lg.border[class*='bg-primary'] {
+  border-color: var(--jf-control-active-border) !important;
+  background: var(--jf-primary-soft) !important;
+}
+
+/* The shared bulk bar uses a bright primary tint by default. On the account
+   workspace it belongs to the table surface, so keep jade for text/actions. */
+.jf-studio .jf-account-bulk-bar {
+  border: 1px solid var(--jf-border) !important;
+  background: var(--jf-panel-muted) !important;
+  color: var(--jf-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+.dark .jf-studio .jf-account-bulk-bar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+.jf-studio .jf-account-bulk-bar :is(
+  [class*='text-primary-900'],
+  [class*='text-primary-800'],
+  [class*='text-primary-700'],
+  [class*='text-primary-300'],
+  [class*='text-primary-200'],
+  [class*='text-primary-100']
+) {
+  color: var(--jf-primary-strong) !important;
+}
+
+/* The shared filters now contain a primary row and an expandable secondary
+   row. Let both rows use the available width beside the desktop actions. */
+@media (min-width: 1280px) {
+  .jf-studio .jf-account-toolbar {
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .jf-studio .jf-account-table-filters {
+    min-width: 0;
+    width: auto;
+    flex: 1 1 0%;
+  }
+
+  .jf-studio .jf-account-table-filters > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .jf-studio .jf-account-table-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap !important;
+    gap: clamp(7px, .65vw, 12px) !important;
+    white-space: nowrap;
+  }
+}
+
+/* Pagination is rendered beside the table card by the shared component. It
+   should read as part of the same warm table surface instead of a detached
+   white strip. */
+.jf-studio.jf-cloud-shell .jf-table-page-layout__section:has(nav[aria-label='Pagination']) > div {
+  border-top-color: var(--jf-border) !important;
+  background: var(--jf-table-surface) !important;
+  color: var(--jf-text-muted) !important;
+}
+
+.jf-studio.jf-cloud-shell .jf-cloud-page-frame .flex.items-center.justify-between.border-t:has(nav[aria-label='Pagination']) {
+  border-top-color: var(--jf-border) !important;
+  background: var(--jf-table-surface) !important;
+  color: var(--jf-text-muted) !important;
+}
+
+.jf-studio.jf-cloud-shell .jf-table-page-layout__section:has(nav[aria-label='Pagination']) button {
+  border-color: var(--jf-border) !important;
+  background: var(--jf-table-row) !important;
+  color: var(--jf-text-muted) !important;
+}
+
+.jf-studio.jf-cloud-shell .jf-cloud-page-frame .flex.items-center.justify-between.border-t:has(nav[aria-label='Pagination']) button {
+  border-color: var(--jf-border) !important;
+  background: var(--jf-table-row) !important;
+  color: var(--jf-text-muted) !important;
+}
+
+.jf-studio.jf-cloud-shell .jf-table-page-layout__section:has(nav[aria-label='Pagination']) button:hover:not(:disabled) {
+  background: var(--jf-table-hover) !important;
+  color: var(--jf-text) !important;
+}
+
+.jf-studio.jf-cloud-shell .jf-cloud-page-frame .flex.items-center.justify-between.border-t:has(nav[aria-label='Pagination']) button:hover:not(:disabled) {
+  background: var(--jf-table-hover) !important;
+  color: var(--jf-text) !important;
+}
+
+.jf-studio.jf-cloud-shell .jf-table-page-layout__section:has(nav[aria-label='Pagination']) button[aria-current='page'] {
+  border-color: var(--jf-control-active-border) !important;
+  background: var(--jf-control-active) !important;
+  color: var(--jf-control-active-text) !important;
+}
+
+.jf-studio.jf-cloud-shell .jf-cloud-page-frame .flex.items-center.justify-between.border-t:has(nav[aria-label='Pagination']) button[aria-current='page'] {
+  border-color: var(--jf-control-active-border) !important;
+  background: var(--jf-control-active) !important;
+  color: var(--jf-control-active-text) !important;
+}
+
+.jf-studio.jf-cloud-shell .table-wrapper::-webkit-scrollbar-track {
+  background: var(--jf-scrollbar-track) !important;
+}
+
+.jf-studio.jf-cloud-shell .table-wrapper::-webkit-scrollbar-thumb {
+  border: 2px solid transparent !important;
+  border-radius: 999px !important;
+  background-color: var(--jf-scrollbar-thumb) !important;
+  background-clip: padding-box !important;
+}
+
+.jf-studio.jf-cloud-shell .table-wrapper::-webkit-scrollbar-thumb:hover {
+  background-color: var(--jf-scrollbar-thumb-hover) !important;
+}
+
+.dark .jf-studio.jf-cloud-shell .table-wrapper::-webkit-scrollbar-track {
+  background: var(--jf-scrollbar-track) !important;
+}
+
+.dark .jf-studio.jf-cloud-shell .table-wrapper::-webkit-scrollbar-thumb {
+  background-color: var(--jf-scrollbar-thumb) !important;
+}
+
+.jf-studio.jf-cloud-shell .table-wrapper::-webkit-scrollbar-corner,
+.jf-studio.jf-cloud-shell .table-wrapper::-webkit-scrollbar {
+  background-color: var(--jf-scrollbar-track) !important;
+}
+
+.jf-studio.jf-cloud-shell .table-wrapper {
+  scrollbar-color: var(--jf-scrollbar-thumb) var(--jf-scrollbar-track) !important;
+}
+
+/* Charts */
+.jf-studio .jf-usage-stats > .card > .rounded-lg {
+  background: var(--jf-primary-soft);
+  color: var(--jf-primary);
+}
+
+.jf-studio .jf-usage-stats .text-orange-500 {
+  color: var(--jf-primary-strong);
+}
+
+.jf-studio .jf-usage-tab-active {
+  border-color: var(--jf-primary);
+  color: var(--jf-primary-strong);
+}
+
+.jf-usage-period {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content 7rem;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+.jf-usage-period > span {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.jf-usage-range {
+  min-width: 0;
+}
+
+.jf-usage-range .date-picker-trigger {
+  max-width: 100%;
+}
+
+.jf-usage-range .date-picker-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jf-studio .jf-chart-palette .card:has(canvas) {
+  padding: 20px !important;
+}
+
+.jf-studio .jf-chart-palette .card:has(canvas) h3 {
+  color: var(--jf-text);
+  font-size: 16px !important;
+}
+
+.jf-studio .jf-chart-palette .card:has(canvas) .overflow-auto {
+  scrollbar-width: thin;
+}
+
+/* Keep the table geometry stable when switching themes beside the chart. */
+.jf-studio .jf-chart-palette .card:has(canvas) .max-h-48 > table :is(th, td) {
+  height: 36px !important;
+  padding: 6px 7px !important;
+  font-size: 12px !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jf-studio .jf-chart-palette .card :where(.inline-flex.rounded-lg:has(> button.bg-white)) {
+  background: var(--jf-panel-muted);
+  border-color: var(--jf-border);
+}
+
+.jf-studio .jf-chart-palette .card :where(.inline-flex.rounded-lg:has(> button.bg-white)) > button {
+  color: var(--jf-text-muted);
+}
+
+.jf-studio .jf-chart-palette .card :where(.inline-flex.rounded-lg:has(> button.bg-white)) > button:hover {
+  color: var(--jf-primary-strong);
+}
+
+.jf-studio .jf-chart-palette .card :where(.inline-flex.rounded-lg) > button.bg-white {
+  background: var(--jf-control-active) !important;
+  color: var(--jf-control-active-text);
+  box-shadow: inset 0 0 0 1px var(--jf-control-active-border);
+}
+
+.jf-studio .jf-usage-stats p.text-gray-500 {
+  color: var(--jf-text-muted);
+}
+
+.jf-studio .jf-usage-stats .text-gray-400,
+.jf-studio .jf-usage-period :is(.date-picker-icon, .date-picker-chevron, .select-icon) {
+  color: var(--jf-text-soft);
+}
+
+/* Half-width analytics cards need a little more room for their amount
+   columns. The shared chart keeps its full size on wide screens. */
+@media (min-width: 1024px) and (max-width: 1535px) {
+  .jf-studio .jf-chart-palette .card .h-48.w-48.shrink-0 {
+    width: 9rem !important;
+    height: 9rem !important;
+  }
+}
+
+/* Keep status and warning cards semantic. */
+.jf-studio .card[class*="bg-red-"],
+.jf-studio .stat-card[class*="bg-red-"] {
+  background: rgba(185, 73, 67, .1) !important;
+}
+
+.jf-studio .card[class*="bg-amber-"],
+.jf-studio .card[class*="bg-yellow-"],
+.jf-studio .stat-card[class*="bg-amber-"],
+.jf-studio .stat-card[class*="bg-yellow-"] {
+  background: rgba(197, 166, 106, .13) !important;
+}
+
+.jf-studio .card[class*="bg-emerald-"],
+.jf-studio .card[class*="bg-green-"],
+.jf-studio .stat-card[class*="bg-emerald-"],
+.jf-studio .stat-card[class*="bg-green-"] {
+  background: rgba(52, 117, 104, .1) !important;
+}
+
+.jf-studio .card[class*="bg-primary-"],
+.jf-studio .stat-card[class*="bg-primary-"] {
+  background: var(--jf-primary-soft) !important;
+}
+
+/* Existing custom page surfaces */
+.jf-studio.jf-cloud-shell :where(.profile-hero, .redeem-hero, .metric-card, .monitor-toolbar, .settings-tabs-shell) {
+  border-color: var(--jf-border) !important;
+  background-color: var(--jf-panel) !important;
+  box-shadow: var(--jf-studio-shadow) !important;
+}
+
+.jf-studio :where(.profile-hero, .redeem-hero) {
+  border-radius: 20px !important;
+}
+
+.jf-studio .jf-risk-center > .flex h1 {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: clamp(27px, 2.2vw, 38px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.01em !important;
+}
+
+.jf-studio .jf-monitor-v1 > section:first-child,
+.jf-studio .jf-monitor-v1 > section:first-child + div {
+  border: 1px solid var(--jf-border);
+  border-radius: 18px;
+  background: var(--jf-panel);
+  box-shadow: var(--jf-studio-shadow);
+}
+
+.jf-studio .jf-monitor-v1 > section:first-child {
+  padding: 14px 18px;
+}
+
+.jf-studio .jf-monitor-v1 > section:first-child + div {
+  display: flex;
+  min-height: 360px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px;
+}
+
+.jf-studio .settings-tabs-shell {
+  border-radius: 999px !important;
+  background: var(--jf-panel) !important;
+}
+
+.jf-studio .settings-tab {
+  border-radius: 999px !important;
+}
+
+.jf-studio .settings-tab-active {
+  border-color: var(--jf-control-active-border) !important;
+  background: var(--jf-control-active) !important;
+  color: var(--jf-control-active-text) !important;
+  box-shadow: none !important;
+}
+
+.dark .jf-studio .settings-tab-active {
+  color: var(--jf-control-active-text) !important;
+}
+
+.jf-studio .settings-tab.settings-tab-active .settings-tab-icon {
+  background: rgba(255, 255, 255, .1) !important;
+  color: var(--jf-control-active-text) !important;
+}
+
+.jf-studio .jf-prompt-audit .tab-active {
+  border-color: var(--jf-control-active-border) !important;
+  background: var(--jf-control-active) !important;
+  color: var(--jf-control-active-text) !important;
+}
+
+@media (max-width: 1023px) {
+  .jf-studio .jf-cloud-main {
+    padding: 22px 14px 36px;
+  }
+
+  .jf-workspace-heading {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1600px) {
+  .jf-studio .jf-cloud-header__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .jf-studio .jf-cloud-header__center {
+    display: none;
+  }
+
+  .jf-studio .jf-cloud-header__right,
+  .jf-studio .jf-cloud-icon-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .jf-usage-period {
+    position: relative;
+    grid-template-columns: max-content minmax(0, 1fr) max-content 88px;
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .jf-studio .jf-usage-period :is(.date-picker-trigger, .select-trigger) {
+    gap: 4px;
+    padding: 8px;
+    min-height: 40px;
+  }
+
+  /* Anchor the calendar to the whole card so it fits even at 320px. */
+  .jf-usage-period .jf-usage-range {
+    position: static;
+  }
+
+  .jf-studio .jf-usage-range .date-picker-dropdown {
+    top: 100%;
+    width: min(100%, 320px);
+    min-width: 0;
+  }
+
+  .jf-usage-range .date-picker-field {
+    min-width: 0;
+  }
+
+  .jf-studio .jf-cloud-header {
+    height: auto;
+    min-height: var(--jf-cloud-header-height);
+  }
+
+  .jf-studio .jf-cloud-header__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+  }
+
+  .jf-studio .jf-cloud-header__right {
+    position: relative;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .jf-studio .jf-cloud-header__right > * {
+    flex-shrink: 0;
+  }
+
+  .jf-studio .jf-cloud-locale-switcher > button > svg,
+  .jf-studio .jf-cloud-user-button > svg {
+    display: none;
+  }
+
+  .jf-studio .jf-cloud-user-button {
+    padding: 3px;
+  }
+
+  .jf-studio .jf-cloud-brand {
+    min-width: 0;
+  }
+
+  .jf-studio .jf-cloud-brand__logo {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+
+  .jf-studio .jf-cloud-subscription-mini > .relative > button {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  /* Anchor the shared subscription popover to the full toolbar on phones. */
+  .jf-studio .jf-cloud-subscription-mini > .relative {
+    position: static;
+  }
+
+  .jf-studio .jf-cloud-subscription-mini > .relative > .absolute {
+    top: 100%;
+    right: 0;
+    width: min(340px, 100%);
+  }
+
+  .jf-studio .jf-cloud-main {
+    padding: 18px 14px 30px;
+  }
+
+  .jf-studio .jf-workspace-chip {
+    min-height: 38px;
+    border-radius: 12px;
+    background: transparent;
+  }
+
+  .jf-studio .jf-workspace-chip--active::after {
+    inset-inline: 25%;
+    bottom: 0;
+  }
+
+  .jf-studio .jf-cloud-page-frame > :where(.space-y-4, .space-y-5, .space-y-6, .space-y-8) {
+    gap: 14px !important;
+  }
+
+  .jf-studio.jf-cloud-shell :where(.card, .glass-card, .card-glass, .stat-card, .table-scroll-container) {
+    border-radius: 15px !important;
+  }
+
+  .jf-studio .stat-card,
+  .jf-studio .grid > .card.p-4:has(> .flex.items-center.gap-3) {
+    min-height: 100px;
+    padding: 15px !important;
+  }
+
+  .jf-studio :where(.jf-admin-dashboard, .jf-user-dashboard)
+    > .grid.grid-cols-2
+    + .grid.grid-cols-2
+    > .card:nth-child(-n + 2),
+  .jf-studio .jf-user-dashboard
+    > .grid.grid-cols-2:first-of-type
+    > .card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .jf-studio :where(.jf-admin-dashboard, .jf-user-dashboard)
+    > .grid
+    > .card
+    > .flex.items-center.gap-3
+    > :last-child {
+    min-width: 0;
+  }
+
+  .jf-studio .jf-chart-palette .card:has(canvas) {
+    padding: 16px !important;
+  }
+
+  .jf-studio .jf-monitor-v1 > section:first-child {
+    padding: 12px;
+  }
+
+  .jf-studio .jf-monitor-v1 > section:first-child + div {
+    min-height: 240px;
+    padding: 18px;
+  }
+
+  .jf-studio.jf-cloud-shell :where(.btn, .btn-primary, .btn-secondary, .btn-ghost) {
+    padding-inline: 13px;
+  }
+}
+
+@media (max-width: 374px) {
+  .jf-usage-period {
+    grid-template-columns: max-content minmax(0, 1fr) max-content 78px;
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .jf-usage-period > span,
+  .jf-studio .jf-usage-period :is(.date-picker-trigger, .select-trigger) {
+    font-size: 12px;
+  }
+
+  .jf-studio .jf-usage-period :is(.date-picker-trigger, .select-trigger) {
+    padding-inline: 6px;
+  }
+
+  .jf-usage-range .date-picker-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .jf-usage-period:lang(en) {
+    grid-template-columns: max-content minmax(0, 1fr) 82px;
+  }
+
+  .jf-usage-period:lang(en) > span:last-of-type {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jf-studio.jf-cloud-shell :where(.card, .stat-card, .btn) {
+    transition-duration: 1ms !important;
+  }
+}
